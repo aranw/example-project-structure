@@ -1,0 +1,15 @@
+version: "2"
+sql:
+  - engine: postgresql
+    queries: internal/database/pgdb/queries
+    schema: internal/database/pgdb/migrations
+    gen:
+      go:
+        package: dbgen
+        out: internal/database/pgdb/dbgen
+        sql_package: pgx/v5
+        emit_interface: false
+        emit_json_tags: false
+        emit_prepared_queries: false
+        emit_exact_table_names: false
+        emit_empty_slices: true

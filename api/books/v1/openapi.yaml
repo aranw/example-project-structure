@@ -1,0 +1,135 @@
+openapi: 3.1.1
+info:
+  title: Bookstore API
+  version: 1.0.0
+  description: Reference REST API for the example bookstore service.
+
+paths:
+  /books/{id}:
+    get:
+      operationId: getBook
+      summary: Fetch a book by id.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: A book with hydrated author and genre.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Book"
+        "404":
+          description: Not found.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+
+  /books:
+    get:
+      operationId: listBooks
+      summary: List or search books.
+      parameters:
+        - name: query
+          in: query
+          schema:
+            type: string
+          description: Case-insensitive substring matched against book titles.
+        - name: genre
+          in: query
+          schema:
+            type: string
+          description: Filter by genre slug.
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 200
+            default: 50
+        - name: offset
+          in: query
+          schema:
+            type: integer
+            minimum: 0
+            default: 0
+      responses:
+        "200":
+          description: A page of books.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BookList"
+
+components:
+  schemas:
+    Book:
+      type: object
+      required: [id, title, isbn, published_at, price_cents, author, genre]
+      properties:
+        id:
+          type: string
+          format: uuid
+        title:
+          type: string
+        isbn:
+          type: string
+        published_at:
+          type: string
+          format: date
+        price_cents:
+          type: integer
+          format: int64
+        author:
+          $ref: "#/components/schemas/Author"
+        genre:
+          $ref: "#/components/schemas/Genre"
+
+    Author:
+      type: object
+      required: [id, name]
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        bio:
+          type: string
+
+    Genre:
+      type: object
+      required: [id, name, slug]
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        slug:
+          type: string
+
+    BookList:
+      type: object
+      required: [books, limit, offset]
+      properties:
+        books:
+          type: array
+          items:
+            $ref: "#/components/schemas/Book"
+        limit:
+          type: integer
+        offset:
+          type: integer
+
+    Error:
+      type: object
+      required: [message]
+      properties:
+        message:
+          type: string

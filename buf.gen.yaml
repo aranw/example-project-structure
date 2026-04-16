@@ -1,0 +1,17 @@
+version: v2
+managed:
+  enabled: true
+  override:
+    - file_option: go_package_prefix
+      value: example.com/example-project-structure/pkg/gen/api
+plugins:
+  - remote: buf.build/protocolbuffers/go
+    out: pkg/gen/api
+    opt:
+      - paths=source_relative
+  - remote: buf.build/connectrpc/go
+    out: pkg/gen/api
+    opt:
+      - paths=source_relative
+inputs:
+  - directory: api
