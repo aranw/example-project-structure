@@ -8,7 +8,7 @@ import (
 	connect "connectrpc.com/connect"
 	context "context"
 	errors "errors"
-	v1 "example.com/example-project-structure/pkg/gen/api/health/v1"
+	v1 "github.com/aranw/example-project-structure/pkg/gen/api/health/v1"
 	http "net/http"
 	strings "strings"
 )

@@ -17,7 +17,7 @@ import (
 	tcpostgres "github.com/testcontainers/testcontainers-go/modules/postgres"
 	"github.com/testcontainers/testcontainers-go/wait"
 
-	"example.com/example-project-structure/internal/database/pgdb"
+	"github.com/aranw/example-project-structure/internal/database/pgdb"
 )
 
 var (

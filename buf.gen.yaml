@@ -3,7 +3,7 @@ managed:
   enabled: true
   override:
     - file_option: go_package_prefix
-      value: example.com/example-project-structure/pkg/gen/api
+      value: github.com/aranw/example-project-structure/pkg/gen/api
 plugins:
   - remote: buf.build/protocolbuffers/go
     out: pkg/gen/api

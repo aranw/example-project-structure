@@ -13,7 +13,7 @@ import (
 	"github.com/golang-migrate/migrate/v4/source/iofs"
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	"example.com/example-project-structure/internal/database/pgdb/dbgen"
+	"github.com/aranw/example-project-structure/internal/database/pgdb/dbgen"
 )
 
 //go:embed migrations/*.sql

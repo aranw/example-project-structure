@@ -13,12 +13,12 @@ import (
 	"golang.org/x/net/http2"
 	"golang.org/x/net/http2/h2c"
 
-	bookshandler "example.com/example-project-structure/internal/books"
-	booksdb "example.com/example-project-structure/internal/database/books"
-	"example.com/example-project-structure/internal/database/pgdb"
-	healthsvc "example.com/example-project-structure/internal/health"
-	booksv1 "example.com/example-project-structure/pkg/gen/api/books/v1"
-	"example.com/example-project-structure/pkg/gen/api/health/v1/healthv1connect"
+	bookshandler "github.com/aranw/example-project-structure/internal/books"
+	booksdb "github.com/aranw/example-project-structure/internal/database/books"
+	"github.com/aranw/example-project-structure/internal/database/pgdb"
+	healthsvc "github.com/aranw/example-project-structure/internal/health"
+	booksv1 "github.com/aranw/example-project-structure/pkg/gen/api/books/v1"
+	"github.com/aranw/example-project-structure/pkg/gen/api/health/v1/healthv1connect"
 )
 
 type Runner struct {

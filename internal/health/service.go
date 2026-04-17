@@ -5,8 +5,8 @@ import (
 
 	"connectrpc.com/connect"
 
-	healthv1 "example.com/example-project-structure/pkg/gen/api/health/v1"
-	"example.com/example-project-structure/pkg/gen/api/health/v1/healthv1connect"
+	healthv1 "github.com/aranw/example-project-structure/pkg/gen/api/health/v1"
+	"github.com/aranw/example-project-structure/pkg/gen/api/health/v1/healthv1connect"
 )
 
 type Service struct {

@@ -9,8 +9,8 @@ import (
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgtype"
 
-	"example.com/example-project-structure/internal/database/pgdb"
-	"example.com/example-project-structure/internal/database/pgdb/dbgen"
+	"github.com/aranw/example-project-structure/internal/database/pgdb"
+	"github.com/aranw/example-project-structure/internal/database/pgdb/dbgen"
 )
 
 var ErrNotFound = errors.New("book not found")

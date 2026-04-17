@@ -163,8 +163,8 @@ const file_health_v1_health_proto_rawDesc = "" +
 	"\x0eSTATUS_SERVING\x10\x01\x12\x16\n" +
 	"\x12STATUS_NOT_SERVING\x10\x022K\n" +
 	"\rHealthService\x12:\n" +
-	"\x05Check\x12\x17.health.v1.CheckRequest\x1a\x18.health.v1.CheckResponseB\xa7\x01\n" +
-	"\rcom.health.v1B\vHealthProtoP\x01ZDexample.com/example-project-structure/pkg/gen/api/health/v1;healthv1\xa2\x02\x03HXX\xaa\x02\tHealth.V1\xca\x02\tHealth\\V1\xe2\x02\x15Health\\V1\\GPBMetadata\xea\x02\n" +
+	"\x05Check\x12\x17.health.v1.CheckRequest\x1a\x18.health.v1.CheckResponseB\xac\x01\n" +
+	"\rcom.health.v1B\vHealthProtoP\x01ZIgithub.com/aranw/example-project-structure/pkg/gen/api/health/v1;healthv1\xa2\x02\x03HXX\xaa\x02\tHealth.V1\xca\x02\tHealth\\V1\xe2\x02\x15Health\\V1\\GPBMetadata\xea\x02\n" +
 	"Health::V1b\x06proto3"
 
 var (

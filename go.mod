@@ -1,4 +1,4 @@
-module example.com/example-project-structure
+module github.com/aranw/example-project-structure
 
 go 1.25.0
 

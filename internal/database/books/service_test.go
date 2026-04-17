@@ -5,7 +5,7 @@ import (
 	"errors"
 	"testing"
 
-	"example.com/example-project-structure/internal/database/pgdb/pgdbtest"
+	"github.com/aranw/example-project-structure/internal/database/pgdb/pgdbtest"
 )
 
 const (

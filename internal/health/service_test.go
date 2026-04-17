@@ -6,7 +6,7 @@ import (
 
 	"connectrpc.com/connect"
 
-	healthv1 "example.com/example-project-structure/pkg/gen/api/health/v1"
+	healthv1 "github.com/aranw/example-project-structure/pkg/gen/api/health/v1"
 )
 
 func TestCheckReturnsServing(t *testing.T) {

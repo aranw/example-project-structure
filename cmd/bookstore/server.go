@@ -8,7 +8,7 @@ import (
 
 	"github.com/urfave/cli/v2"
 
-	"example.com/example-project-structure/internal/cmd/server"
+	"github.com/aranw/example-project-structure/internal/cmd/server"
 )
 
 func serverCommand() *cli.Command {
