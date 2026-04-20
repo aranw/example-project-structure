@@ -8,7 +8,7 @@ import (
 	"github.com/google/uuid"
 
 	booksdb "github.com/aranw/example-project-structure/internal/database/books"
-	booksv1 "github.com/aranw/example-project-structure/pkg/gen/api/books/v1"
+	booksv1 "github.com/aranw/example-project-structure/apigen/books/v1"
 )
 
 type Handler struct {

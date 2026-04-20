@@ -17,8 +17,8 @@ import (
 	booksdb "github.com/aranw/example-project-structure/internal/database/books"
 	"github.com/aranw/example-project-structure/internal/database/pgdb"
 	healthsvc "github.com/aranw/example-project-structure/internal/health"
-	booksv1 "github.com/aranw/example-project-structure/pkg/gen/api/books/v1"
-	"github.com/aranw/example-project-structure/pkg/gen/api/health/v1/healthv1connect"
+	booksv1 "github.com/aranw/example-project-structure/apigen/books/v1"
+	"github.com/aranw/example-project-structure/apigen/health/v1/healthv1connect"
 )
 
 type Runner struct {

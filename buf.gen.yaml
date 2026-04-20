@@ -3,14 +3,14 @@ managed:
   enabled: true
   override:
     - file_option: go_package_prefix
-      value: github.com/aranw/example-project-structure/pkg/gen/api
+      value: github.com/aranw/example-project-structure/apigen
 plugins:
   - remote: buf.build/protocolbuffers/go
-    out: pkg/gen/api
+    out: apigen
     opt:
       - paths=source_relative
   - remote: buf.build/connectrpc/go
-    out: pkg/gen/api
+    out: apigen
     opt:
       - paths=source_relative
 inputs:

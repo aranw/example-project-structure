@@ -1,4 +1,4 @@
 package: booksv1
-output: pkg/gen/api/books/v1/books.gen.go
+output: apigen/books/v1/books.gen.go
 generation:
   server: std-http

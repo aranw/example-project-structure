@@ -8,7 +8,7 @@ import (
 
 	booksdb "github.com/aranw/example-project-structure/internal/database/books"
 	"github.com/aranw/example-project-structure/internal/database/pgdb/pgdbtest"
-	booksv1 "github.com/aranw/example-project-structure/pkg/gen/api/books/v1"
+	booksv1 "github.com/aranw/example-project-structure/apigen/books/v1"
 )
 
 const (
