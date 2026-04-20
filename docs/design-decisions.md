@@ -40,7 +40,7 @@ single `internal/database/<entity>/` package, that's a signal to make a new
 data-access Service for that *query shape* — not to re-introduce a repository
 layer beneath it.
 
-## Domains group under `internal/<entity>/`
+## Domains group under `internal/<name>/`
 
 Top-level packages under `internal/` are grouped by domain (`internal/books/`,
 `internal/health/`), not by technical layer (`internal/handlers/`,
@@ -76,7 +76,7 @@ oapi-codegen `ServerInterface`. Both are registered on the same
 
 Adding a new RPC service or a new REST API is the same shape of change:
 describe it under `api/`, generate the server stub, put the implementation
-under `internal/<entity>/`, register it in `runner.go`. The mux is the
+under `internal/<name>/`, register it in `runner.go`. The mux is the
 integration point.
 
 ## Layering rules
@@ -86,7 +86,7 @@ The layering is enforced by naming and package boundaries:
 1. **`internal/database/<entity>/` = data access, called `Service`.** Its
    job is to coordinate SQL queries and convert `sqlc`-generated row structs
    into plain domain types.
-2. **`internal/<entity>/` = transport + domain-specific logic.** Handlers
+2. **`internal/<name>/` = transport + domain-specific logic.** Handlers
    implement the generated server interface (OpenAPI `ServerInterface` or
    ConnectRPC handler interface) and convert the data-access Service's
    domain types into API types. `sqlc` types never leak across this
@@ -97,5 +97,5 @@ The layering is enforced by naming and package boundaries:
    See [Server lifecycle and graceful shutdown](lifecycle.md) for how the
    serve/shutdown pair is composed.
 4. **API schemas live under `api/`; generated code lives under
-   `pkg/gen/api/` or `internal/database/pgdb/dbgen/`.** Generated code is
+   `apigen/` or `internal/database/pgdb/dbgen/`.** Generated code is
    committed.
