@@ -5,18 +5,15 @@ import (
 	"errors"
 	"fmt"
 	"log/slog"
-	"net/http"
 	"os"
-	"time"
 
 	"github.com/sourcegraph/conc/pool"
-	"golang.org/x/net/http2"
-	"golang.org/x/net/http2/h2c"
 
 	bookshandler "github.com/aranw/example-project-structure/internal/books"
 	booksdb "github.com/aranw/example-project-structure/internal/database/books"
 	"github.com/aranw/example-project-structure/internal/database/pgdb"
 	healthsvc "github.com/aranw/example-project-structure/internal/health"
+	nethttp "github.com/aranw/example-project-structure/internal/net/http"
 	booksv1 "github.com/aranw/example-project-structure/apigen/books/v1"
 	"github.com/aranw/example-project-structure/apigen/health/v1/healthv1connect"
 )
@@ -45,29 +42,15 @@ func (r *Runner) Run(ctx context.Context) error {
 	booksHandler := bookshandler.NewHandler(booksService)
 	healthHandler := healthsvc.NewService()
 
-	mux := http.NewServeMux()
+	webService := nethttp.New(nethttp.Config{Addr: r.Config.Server.Addr()}, logger)
 
 	healthPath, healthH := healthv1connect.NewHealthServiceHandler(healthHandler)
-	mux.Handle(healthPath, healthH)
+	webService.AddHandler(healthPath, healthH)
 
-	booksv1.HandlerFromMux(booksHandler, mux)
-
-	addr := r.Config.Server.Addr()
-	srv := &http.Server{
-		Addr:              addr,
-		Handler:           h2c.NewHandler(mux, &http2.Server{}),
-		ReadHeaderTimeout: 10 * time.Second,
-	}
-
-	logger.Info("server starting", slog.String("addr", addr))
+	booksv1.HandlerFromMux(booksHandler, webService.Mux())
 
 	p := pool.New().WithContext(ctx).WithCancelOnError()
-	p.Go(func(ctx context.Context) error {
-		if err := srv.ListenAndServe(); err != nil && err != http.ErrServerClosed {
-			return fmt.Errorf("serve: %w", err)
-		}
-		return nil
-	})
+	p.Go(webService.Run)
 
 	p.Go(func(ctx context.Context) error {
 		<-ctx.Done()
@@ -79,9 +62,8 @@ func (r *Runner) Run(ctx context.Context) error {
 		// failure so one late-stage error doesn't hide an earlier one.
 		var errs []error
 
-		logger.Info("server shutting down")
-		if err := srv.Shutdown(shutdownCtx); err != nil {
-			errs = append(errs, fmt.Errorf("http shutdown: %w", err))
+		if err := webService.Stop(shutdownCtx); err != nil {
+			errs = append(errs, err)
 		}
 
 		logger.Info("closing database pool")
