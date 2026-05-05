@@ -12,6 +12,13 @@ package:
 
 - It would own OpenTelemetry setup — exporter config from YAML, trace
   provider, meter provider, and a `slog` handler that bridges to OTel logs.
+- Add an `O11y` field to `Config` in `config.go`, then in `etc/bookstore.yaml`
+  use `${VAR:default}` for the exporter endpoint so it works locally without
+  extra env vars:
+  ```yaml
+  o11y:
+    endpoint: "${OTEL_ENDPOINT:http://localhost:4317}"
+  ```
 - `runner.go` would call `o11y.Init(ctx, cfg.O11y)` early (before Postgres)
   and slot its shutdown into the
   [teardown sequence](lifecycle.md#extending-the-shutdown-sequence) — last,
@@ -23,3 +30,6 @@ package:
 
 Nothing else in the layout has to change to accommodate this — `runner.go`
 is the single seam where it gets wired in.
+
+See [configuration.md](configuration.md) for how config loading and
+environment variable expansion works.

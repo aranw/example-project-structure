@@ -2,13 +2,11 @@ package server
 
 import (
 	"errors"
-	"fmt"
 	"net"
-	"os"
 	"strconv"
 	"time"
 
-	"gopkg.in/yaml.v3"
+	"github.com/aranw/yamlcfg"
 )
 
 type Config struct {
@@ -33,18 +31,7 @@ type DatabaseConfig struct {
 }
 
 func LoadConfig(path string) (*Config, error) {
-	data, err := os.ReadFile(path)
-	if err != nil {
-		return nil, fmt.Errorf("read config %q: %w", path, err)
-	}
-	var cfg Config
-	if err := yaml.Unmarshal(data, &cfg); err != nil {
-		return nil, fmt.Errorf("parse config %q: %w", path, err)
-	}
-	if err := cfg.Validate(); err != nil {
-		return nil, err
-	}
-	return &cfg, nil
+	return yamlcfg.Parse[Config](path)
 }
 
 func (c *Config) Validate() error {

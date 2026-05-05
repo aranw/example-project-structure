@@ -79,6 +79,24 @@ describe it under `api/`, generate the server stub, put the implementation
 under `internal/<name>/`, register it in `runner.go`. The mux is the
 integration point.
 
+## Configuration via yamlcfg
+
+Configuration is loaded from YAML using
+[yamlcfg](https://github.com/aranw/yamlcfg), which wraps
+[go.yaml.in/yaml/v4](https://go.yaml.in/yaml/v4) and adds two things the raw
+library doesn't provide: `${VAR:default}` environment variable expansion in
+YAML values, and automatic `Validate() error` calling after unmarshal.
+
+The alternative — reading environment variables directly or using a library
+like Viper — creates a configuration surface that's split across env vars,
+flags, files, and remote stores. yamlcfg keeps one authoritative file that
+documents every knob, with env var expansion only for secrets and
+environment-specific values. The YAML file in version control is the complete
+picture of what the app can be configured with; `${VAR}` references make it
+clear at a glance which values must come from the environment.
+
+See [configuration.md](configuration.md) for usage details.
+
 ## Layering rules
 
 The layering is enforced by naming and package boundaries:
