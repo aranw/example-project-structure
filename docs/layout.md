@@ -15,7 +15,7 @@ example-project-structure/
 │   └── seed.sql                      # Sample books/authors/genres for local dev
 ├── internal/
 │   ├── cmd/server/                   # Server wiring (still *internal*, not a library)
-│   │   ├── config.go                 # YAML config struct + Validate() with defaults
+│   │   ├── config.go                 # YAML config struct + Validate(); loaded via yamlcfg
 │   │   └── runner.go                 # Manual DI: pg → services → handlers → nethttp.Server
 │   ├── database/
 │   │   ├── pgdb/
@@ -107,7 +107,9 @@ get a sibling `internal/cmd/migrate/`.
 `runner.go` is the single seam where transports, storage, and lifecycle meet.
 That's where you wire a new domain in, and it's where cross-cutting concerns
 (observability, middleware, auth) slot in when they're added —
-see [extending.md](extending.md).
+see [extending.md](extending.md). For details on how configuration is loaded
+and how environment variables interact with the YAML file, see
+[configuration.md](configuration.md).
 
 ### `internal/database/` — data access
 
